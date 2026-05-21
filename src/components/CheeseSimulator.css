@@ -1,0 +1,681 @@
+.cheese-simulator-page {
+  min-height: 100vh;
+  padding: 120px 2rem 60px;
+  background: radial-gradient(circle at center, #ffffff 0%, #f7f5f4 100%);
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  font-family: var(--font-main);
+  position: relative;
+}
+
+/* Ambient steam/smoke glow */
+.cheese-simulator-page::before {
+  content: '';
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 141, 40, 0.08) 0%, rgba(255, 19, 19, 0) 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.simulator-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  z-index: 2;
+}
+
+.simulator-title {
+  font-family: var(--font-accent);
+  font-size: 3.5rem;
+  color: var(--color-secondary);
+  text-shadow: 0 4px 20px rgba(255, 141, 40, 0.3);
+  margin-bottom: 0.5rem;
+}
+
+.simulator-subtitle {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+.simulator-subtitle strong {
+  color: var(--color-secondary);
+}
+
+.simulator-workspace {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 3rem;
+  max-width: 1200px;
+  width: 100%;
+  align-items: start;
+  z-index: 2;
+}
+
+/* Table Backdrop Panel */
+.simulator-table-panel {
+  background: linear-gradient(135deg, #FFE8A1 0%, #FFCC55 100%);
+  border-radius: 40px;
+  height: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 15px 45px rgba(255, 141, 40, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Floating helper prompt */
+.drag-prompt-overlay {
+  position: absolute;
+  top: 30px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(10px);
+  padding: 0.8rem 1.5rem;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 141, 40, 0.3);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  z-index: 10;
+  animation: floatPrompt 3s ease-in-out infinite;
+}
+
+@keyframes floatPrompt {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.pulse-yellow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  box-shadow: 0 0 10px var(--color-secondary);
+  animation: pulseDot 1.5s infinite;
+}
+
+@keyframes pulseDot {
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* Interactive Pizza Board */
+.pizza-board {
+  position: relative;
+  width: 480px;
+  height: 480px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Wooden board background ring */
+.pizza-wooden-tray {
+  display: none;
+}
+
+.pizza-wooden-tray::after {
+  content: '';
+  position: absolute;
+  inset: 15px;
+  border: 2px dashed rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+}
+
+/* Stretchy Canvas overlay for cheese lines */
+.cheese-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* The static main pizza structure */
+.pizza-base-container {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pizza-base-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.15);
+  mix-blend-mode: multiply;
+  /* Leaves a gap for bottom-center slice */
+  clip-path: polygon(50% 50%, 35% 100%, 0% 100%, 0% 0%, 100% 0%, 100% 100%, 65% 100%);
+  transition: filter 0.3s ease;
+}
+
+/* Draggable Pizza Slice */
+.draggable-slice-wrapper {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 4;
+  cursor: grab;
+  touch-action: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.draggable-slice-wrapper:active {
+  cursor: grabbing;
+}
+
+.pizza-slice-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.15);
+  mix-blend-mode: multiply;
+  /* Perfect matching bottom wedge wedge slice */
+  clip-path: polygon(50% 50%, 35% 100%, 65% 100%);
+  pointer-events: none;
+  transition: filter 0.3s ease;
+}
+
+/* Control Panel Dashboard */
+.simulator-control-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(25px);
+  border-radius: 35px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 2.2rem;
+  box-shadow: var(--shadow-premium);
+  z-index: 2;
+}
+
+.panel-section {
+  margin-bottom: 2rem;
+}
+
+.panel-section:last-child {
+  margin-bottom: 0;
+}
+
+.panel-section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-section-title span {
+  font-size: 1.3rem;
+}
+
+/* Pizza Selector Slider/Tabs */
+.pizza-selector-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.pizza-select-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 18px;
+  padding: 0.8rem 1rem;
+  text-align: left;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--color-text);
+}
+
+.pizza-select-btn:hover {
+  background: rgba(255, 141, 40, 0.08);
+  border-color: rgba(255, 141, 40, 0.2);
+  color: var(--color-text);
+  transform: translateX(4px);
+}
+
+.pizza-select-btn.active {
+  background: linear-gradient(135deg, rgba(255, 19, 19, 0.08) 0%, rgba(255, 141, 40, 0.08) 100%);
+  border-color: var(--color-secondary);
+  color: var(--color-text);
+  box-shadow: 0 4px 15px rgba(255, 141, 40, 0.15);
+}
+
+.btn-pizza-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.pizza-select-btn.active .btn-pizza-thumb {
+  border-color: var(--color-secondary);
+}
+
+.btn-pizza-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.btn-pizza-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.btn-pizza-desc {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 1px;
+}
+
+/* Dropdown/Grid Cheese Selectors */
+.cheese-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+}
+
+.cheese-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 18px;
+  padding: 1rem 0.5rem;
+  transition: all 0.2s ease;
+  color: var(--color-text);
+}
+
+.cheese-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--color-text);
+  transform: translateY(-2px);
+}
+
+.cheese-btn.active {
+  background: rgba(255, 141, 40, 0.12);
+  border-color: var(--color-secondary);
+  color: var(--color-text);
+  box-shadow: 0 4px 15px rgba(255, 141, 40, 0.1);
+}
+
+.cheese-btn-icon {
+  font-size: 1.8rem;
+}
+
+.cheese-btn-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Range sliders custom look */
+.control-slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.slider-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slider-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.slider-value {
+  color: var(--color-secondary);
+  font-weight: 700;
+}
+
+.premium-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.1);
+  outline: none;
+  transition: background 0.3s;
+}
+
+.premium-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255, 141, 40, 0.5);
+  transition: transform 0.1s;
+}
+
+.premium-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.premium-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255, 141, 40, 0.5);
+  border: none;
+  transition: transform 0.1s;
+}
+
+.premium-slider::-moz-range-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Reset Slice Pull button */
+.reset-pull-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary) 100%);
+  color: white;
+  border-radius: 20px;
+  padding: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 20px rgba(238, 58, 67, 0.3);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1rem;
+  margin-top: 1rem;
+}
+
+.reset-pull-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(238, 58, 67, 0.4);
+}
+
+.reset-pull-btn:active {
+  transform: translateY(1px);
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .simulator-workspace {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .simulator-table-panel {
+    height: 520px;
+  }
+
+  .pizza-board {
+    width: 400px;
+    height: 400px;
+  }
+
+  .pizza-wooden-tray {
+    width: 450px;
+    height: 450px;
+  }
+
+  .pizza-base-container,
+  .draggable-slice-wrapper {
+    width: 320px;
+    height: 320px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cheese-simulator-page {
+    padding: 100px 1rem 40px;
+  }
+
+  .simulator-title {
+    font-size: 2.3rem;
+  }
+
+  .simulator-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .simulator-table-panel {
+    height: 380px;
+    border-radius: 25px;
+  }
+
+  .pizza-board {
+    width: 280px;
+    height: 280px;
+  }
+
+  .pizza-wooden-tray {
+    width: 310px;
+    height: 310px;
+    border-width: 6px;
+  }
+
+  .pizza-base-container,
+  .draggable-slice-wrapper {
+    width: 230px;
+    height: 230px;
+  }
+
+  .simulator-control-panel {
+    padding: 1.5rem;
+    border-radius: 25px;
+  }
+
+  .cheese-selector-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .drag-prompt-overlay {
+    top: 15px;
+    font-size: 0.8rem;
+    padding: 0.6rem 1rem;
+  }
+}
+
+/* Premium Pull Indicator Overlay */
+.pull-indicator-overlay {
+  position: absolute;
+  bottom: 15px; /* placed perfectly below the bottom crust on the board */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Pulsing outer glowing rings */
+.pulse-ring {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 141, 40, 0.4);
+  box-shadow: 0 0 20px rgba(255, 141, 40, 0.6);
+  animation: pulseCore 1.8s infinite ease-in-out;
+}
+
+.pulse-ring-outer {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 141, 40, 0.5);
+  box-shadow: 0 0 15px rgba(255, 141, 40, 0.2);
+  animation: pulseOuter 1.8s infinite cubic-bezier(0.215, 0.610, 0.355, 1);
+}
+
+.pull-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+  z-index: 2;
+}
+
+.pull-text-glow {
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 0 8px rgba(255, 141, 40, 0.8), 0 2px 4px rgba(0, 0, 0, 0.5);
+  margin-bottom: 2px;
+  animation: pulseText 1.8s infinite ease-in-out;
+}
+
+.pull-arrow {
+  width: 18px;
+  height: 18px;
+  color: #fff;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 8px rgba(255, 141, 40, 0.8));
+  animation: bounceArrow 1.2s infinite ease-in-out;
+}
+
+/* Responsive adjustment for tablet/1024px */
+@media (max-width: 1024px) {
+  .pull-indicator-overlay {
+    bottom: 15px; /* keep perfectly below crust on tablet */
+  }
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 600px) {
+  .pull-indicator-overlay {
+    bottom: 5px; /* adjust for smaller 230px slice */
+  }
+  .pulse-ring {
+    width: 36px;
+    height: 36px;
+  }
+  .pulse-ring-outer {
+    width: 56px;
+    height: 56px;
+  }
+  .pull-text-glow {
+    font-size: 0.65rem;
+  }
+  .pull-arrow {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Animations */
+@keyframes pulseCore {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+    background: rgba(255, 141, 40, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+    background: rgba(255, 19, 19, 0.5);
+    box-shadow: 0 0 25px rgba(255, 19, 19, 0.8);
+  }
+  100% {
+    transform: scale(0.85);
+    opacity: 0.7;
+    background: rgba(255, 141, 40, 0.4);
+  }
+}
+
+@keyframes pulseOuter {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseText {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes bounceArrow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}

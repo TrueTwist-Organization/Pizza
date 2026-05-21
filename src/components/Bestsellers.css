@@ -1,0 +1,146 @@
+.bestsellers {
+  padding: 100px 0;
+  background: white;
+  overflow: hidden; /* keep exploding ingredients inside */
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-subtitle {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.text-red {
+  color: var(--color-primary);
+  opacity: 0.8;
+}
+
+.bestsellers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 2rem;
+  perspective: 1500px;
+}
+
+.bestseller-card-3d {
+  position: relative;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.card-content {
+  position: relative;
+  z-index: 2;
+}
+
+.top-tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--color-highlight);
+  color: var(--color-primary);
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius-sm);
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.bestseller-img-3d {
+  width: 85%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  margin: 2rem 0;
+  border-radius: 50%;
+  filter: drop-shadow(0 25px 35px rgba(0,0,0,0.2)) drop-shadow(0 0 10px rgba(255, 107, 107, 0.1));
+  z-index: 5;
+  position: relative;
+}
+
+.bestseller-info {
+  text-align: left;
+}
+
+.bestseller-name {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+}
+
+.bestseller-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.bestseller-price {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.add-btn-3d {
+  background: var(--color-primary);
+  color: white;
+  padding: 0.8rem 2rem;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 1.2rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.bestseller-subtitle {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+/* Ingredients */
+.ingredients-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-ingredient {
+  position: absolute;
+  font-size: 2rem;
+  top: 50%;
+  left: 50%;
+  margin-top: -1rem;
+  margin-left: -1rem;
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+}
+
+.bestsellers-bg-ingredients {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-ing {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0.2;
+}
+
+.ing-1 { top: 20%; left: 10%; font-size: 4rem; }
+.ing-2 { top: 70%; left: 15%; font-size: 3rem; }
+.ing-3 { top: 30%; right: 10%; font-size: 5rem; }
+.ing-4 { top: 80%; right: 20%; font-size: 3.5rem; }

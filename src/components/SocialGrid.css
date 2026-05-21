@@ -1,0 +1,605 @@
+.social-grid-section {
+  padding: 100px 0;
+  background-color: #faf8f6;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Header */
+.social-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 4.5rem auto;
+}
+
+.badge-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 19, 19, 0.06);
+  border: 1px solid rgba(255, 19, 19, 0.15);
+  color: var(--color-primary);
+  padding: 0.6rem 1.4rem;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 4px 12px rgba(255, 19, 19, 0.05);
+}
+
+.sparkle-social {
+  animation: rotate 6s linear infinite;
+}
+
+.section-title-social {
+  font-family: var(--font-main);
+  font-weight: 800;
+  font-size: clamp(1.85rem, 5vw, 3.5rem);
+  color: var(--color-text);
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+  overflow-wrap: break-word;
+}
+
+.social-subtitle {
+  font-size: 1.15rem;
+  color: #666666;
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Masonry Layout Grid */
+.social-masonry-wrapper {
+  display: flex;
+  gap: 2.2rem;
+  width: 100%;
+}
+
+.masonry-column {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.social-card {
+  background: #ffffff;
+  border-radius: var(--border-radius-lg, 30px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.3s ease;
+}
+
+.social-card:hover {
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.07);
+}
+
+/* Glowing shadow card modifiers */
+.glow-red:hover {
+  box-shadow: 0 20px 50px rgba(255, 19, 19, 0.12);
+  border-color: rgba(255, 19, 19, 0.15);
+}
+
+.glow-bronze:hover {
+  box-shadow: 0 20px 50px rgba(255, 172, 12, 0.12);
+  border-color: rgba(255, 172, 12, 0.2);
+}
+
+/* Instagram Post Layout */
+.instagram-post {
+  cursor: pointer;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 1.5rem;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.post-user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.post-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: white;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.red-gradient-avatar {
+  background: linear-gradient(135deg, #FF5E36 0%, #FF1313 100%);
+}
+
+.post-username {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.post-location {
+  display: block;
+  font-size: 0.75rem;
+  color: #888888;
+}
+
+.instagram-brand-icon {
+  color: #c13584;
+  opacity: 0.8;
+}
+
+.post-image-container {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  background: #f4f4f4;
+  overflow: hidden;
+}
+
+.post-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.social-card:hover .post-main-img {
+  transform: scale(1.03);
+}
+
+/* Double-Tap Heart Overlay */
+.heart-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.overlay-heart-svg {
+  filter: drop-shadow(0 8px 24px rgba(255, 19, 19, 0.5));
+}
+
+.post-action-bar {
+  padding: 1rem 1.5rem 0.5rem 1.5rem;
+}
+
+.action-icons {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  color: var(--color-text);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.action-btn:hover {
+  transform: scale(1.1);
+  color: var(--color-primary);
+}
+
+.likes-count {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.post-caption-box {
+  padding: 0 1.5rem 1.5rem 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #333333;
+}
+
+.caption-user {
+  font-weight: 700;
+  margin-right: 0.4rem;
+  color: var(--color-text);
+}
+
+/* Reviews Grid Text Card */
+.review-text-card {
+  padding: 2.2rem;
+  background: #ffffff;
+  border-left: 5px solid #FFAC0C;
+}
+
+.review-stars {
+  display: flex;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.review-quote {
+  font-family: var(--font-main);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  margin-bottom: 1.2rem;
+}
+
+.review-author {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #666666;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Simulator Piece Centerpiece */
+.cheese-pull-card {
+  padding: 2.5rem;
+  background: #ffffff;
+}
+
+.card-top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.card-badge-glow {
+  background: rgba(255, 19, 19, 0.06);
+  border: 1px solid rgba(255, 19, 19, 0.15);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+}
+
+.card-badge-detail {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #888888;
+}
+
+.cheese-card-title {
+  font-family: var(--font-main);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+}
+
+.cheese-card-desc {
+  font-size: 0.95rem;
+  color: #666666;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+/* Stretchy Viewport Panel */
+.stretch-visual-viewport {
+  position: relative;
+  height: 290px;
+  background-color: #faf5f0;
+  border-radius: 20px;
+  border: 1.5px dashed rgba(255, 19, 19, 0.12);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0 0.5rem 0;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+/* Pizza Slice Stretched Upward */
+.stretching-slice-wrapper {
+  position: absolute;
+  top: 60px;
+  width: 140px;
+  height: 90px;
+  z-index: 5;
+  will-change: transform;
+}
+
+.pulling-slice-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
+}
+
+.slice-crust-shimmer {
+  position: absolute;
+  top: 10%;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  filter: blur(4px);
+  transform: rotate(-10deg);
+}
+
+/* Mozzarella cheese lines overlay container */
+.mozzarella-strings-container {
+  position: absolute;
+  top: 105px;
+  width: 110px;
+  z-index: 3;
+  will-change: height;
+  padding: 15px 0;
+  margin-top: -15px;
+}
+
+.cheese-string {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-height: 10px;
+}
+
+/* falling cheese droplets animation */
+.cheese-droplet {
+  position: absolute;
+  width: 5px;
+  height: 8px;
+  background: #FFE896;
+  border-radius: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  animation: cheeseDrop 2s infinite linear;
+}
+
+@keyframes cheeseDrop {
+  0% {
+    top: 5%;
+    opacity: 0;
+    transform: translateX(-50%) scale(0.6);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  85% {
+    opacity: 1;
+    transform: translateX(-50%) scale(0.9);
+  }
+
+  100% {
+    top: 90%;
+    opacity: 0;
+    transform: translateX(-50%) scale(0.5);
+  }
+}
+
+/* Board Rim Base */
+.lower-board-base {
+  position: absolute;
+  bottom: 10px;
+  width: 220px;
+  height: 40px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wooden-pizza-board {
+  width: 100%;
+  height: 14px;
+  background: linear-gradient(90deg, #d2a172 0%, #b27a4d 50%, #d2a172 100%);
+  border-radius: 20px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  border-bottom: 2px solid #915a2e;
+}
+
+.hot-plate-rim {
+  width: 90%;
+  height: 8px;
+  background: #333333;
+  border-radius: 5px 5px 0 0;
+}
+
+/* Slider Controls Block */
+.cheese-pull-slider-box {
+  margin-top: 1.8rem;
+}
+
+.slider-labels-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.stretch-label-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.stretch-percentage-badge {
+  font-size: 0.85rem;
+  font-weight: 800;
+  background: var(--color-primary);
+  color: white;
+  padding: 0.3rem 0.7rem;
+  border-radius: 30px;
+  box-shadow: 0 4px 10px rgba(255, 19, 19, 0.25);
+}
+
+/* Premium sliding handle range inputs styling */
+.premium-range-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 5px;
+  background: #e8e4e0;
+  outline: none;
+  margin: 1rem 0;
+  cursor: pointer;
+}
+
+.premium-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  border: 3px solid #ffffff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 19, 19, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.premium-range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.cheese-status-banner-gourmet {
+  text-align: center;
+  background: #fdfaf7;
+  border: 1px solid rgba(255, 19, 19, 0.1);
+  padding: 0.8rem;
+  border-radius: 12px;
+  margin-top: 0.5rem;
+}
+
+.cheese-status-text-live {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  letter-spacing: 0.02em;
+}
+
+/* Tag CTA Share Card styling */
+.cta-social-card {
+  padding: 2.2rem;
+  background: #FFF4F4;
+  color: #333333;
+  text-align: center;
+  border: 1px solid rgba(255, 19, 19, 0.15);
+  box-shadow: 0 10px 30px rgba(255, 19, 19, 0.08);
+}
+
+.cta-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(255, 19, 19, 0.1);
+  border: 1.5px solid rgba(255, 19, 19, 0.35);
+  color: var(--color-primary);
+  margin-bottom: 1.2rem;
+  box-shadow: 0 0 20px rgba(255, 19, 19, 0.25);
+}
+
+.cta-camera-icon {
+  animation: pulse-camera 2s infinite ease-in-out;
+}
+
+@keyframes pulse-camera {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.cta-title {
+  font-family: var(--font-main);
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+}
+
+.cta-desc {
+  font-size: 0.9rem;
+  color: #666666;
+  line-height: 1.5;
+}
+
+.cta-desc strong {
+  color: var(--color-primary);
+}
+
+/* Responsiveness Media Queries */
+@media (max-width: 1024px) {
+  .social-masonry-wrapper {
+    gap: 1.5rem;
+  }
+
+  .section-title-social {
+    font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .social-masonry-wrapper {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .social-grid-section {
+    padding: 70px 0;
+  }
+
+  .social-subtitle {
+    font-size: 1rem;
+    padding: 0 0.25rem;
+  }
+
+  .post-image-container {
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .social-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .post-image-container {
+    height: 240px;
+  }
+}

@@ -1,0 +1,65 @@
+/* Shared mobile / tablet layout fixes */
+
+.featured-content,
+.featured-container,
+.hero-container .hero-content,
+.bestsellers-grid,
+.showroom-container,
+.social-masonry-wrapper,
+.footer-container {
+  min-width: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+@media (max-width: 992px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .section-title {
+    font-size: 2.25rem;
+    line-height: 1.2;
+  }
+
+  .customizer-drawer,
+  .cart-drawer {
+    max-width: 100%;
+    border-radius: 0;
+  }
+
+  .chatbot-fab-container {
+    bottom: max(16px, env(safe-area-inset-bottom));
+    right: max(16px, env(safe-area-inset-right));
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .section-title {
+    font-size: 1.85rem;
+  }
+
+  .credits-text {
+    text-align: center;
+    line-height: 1.6;
+  }
+}

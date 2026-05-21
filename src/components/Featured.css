@@ -1,0 +1,182 @@
+.featured-section {
+  padding: 120px 0;
+  background-color: var(--color-background);
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+.featured-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+.featured-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.featured-title {
+  font-size: clamp(1.85rem, 6vw, 4rem);
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-bottom: 2rem;
+  line-height: 1.2;
+  font-family: var(--font-accent);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.featured-title-word {
+  display: inline;
+  margin-right: 0.25em;
+}
+
+.featured-title-char {
+  display: inline-block;
+}
+
+.featured-paragraph {
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  max-width: 100%;
+}
+
+.featured-btn {
+  padding: 1.2rem 3rem;
+  font-size: 1.1rem;
+  border-radius: var(--border-radius-md);
+  font-weight: 700;
+  background: var(--color-primary);
+  color: white;
+  box-shadow: 0 10px 20px rgba(255, 19, 19, 0.2);
+  transition: all 0.3s ease;
+}
+
+.featured-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.featured-image-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  perspective: 1200px;
+  left: 0;
+  max-width: 100%;
+}
+
+@media (min-width: 993px) {
+  .featured-image-wrapper {
+    left: 40px;
+  }
+
+  .featured-paragraph {
+    max-width: 90%;
+  }
+}
+
+.chef-image {
+  width: 100%;
+  max-width: 500px;
+  object-fit: contain;
+  position: relative;
+  z-index: 5;
+  transform: scaleX(-1);
+}
+
+.featured-pizza-hand {
+  position: absolute;
+  width: 40%;
+  max-width: 180px;
+  top: 18%;
+  left: 15%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+  background: transparent;
+  z-index: 10;
+  transform-style: preserve-3d;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 992px) {
+  .featured-section {
+    padding: 80px 0;
+  }
+
+  .featured-container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .featured-paragraph {
+    margin: 0 auto 2.5rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+
+  .featured-image-wrapper {
+    margin: 0 auto;
+    left: 0;
+  }
+
+  .featured-pizza-hand {
+    max-width: 140px;
+    top: 18%;
+    left: 25%;
+  }
+
+  .chef-image {
+    max-width: min(100%, 380px);
+  }
+}
+
+@media (max-width: 768px) {
+  .featured-section {
+    padding: 60px 0;
+  }
+
+  .featured-title {
+    margin-bottom: 1.5rem;
+  }
+
+  .featured-paragraph {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .featured-btn {
+    width: 100%;
+    max-width: 320px;
+    padding: 1rem 2rem;
+  }
+
+  .chef-image {
+    max-width: min(100%, 300px);
+  }
+}
+
+@media (max-width: 480px) {
+  .featured-section {
+    padding: 48px 0;
+  }
+
+  .featured-container {
+    gap: 2rem;
+  }
+
+  .featured-pizza-hand {
+    max-width: 110px;
+    left: 22%;
+  }
+}
